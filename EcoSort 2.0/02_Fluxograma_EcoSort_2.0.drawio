@@ -1,0 +1,184 @@
+<mxfile host="app.diagrams.net" agent="ChatGPT">
+  <diagram id="ecosort21" name="Fluxograma EcoSort 2.1">
+    <mxGraphModel dx="1935" dy="1043" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="1900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#17324D;" value="EcoSort 2.0 — Fluxograma Operacional e de Segurança" vertex="1">
+          <mxGeometry height="50" width="900" x="300" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="start" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E2F0D9;strokeColor=#548235;fontSize=13;align=center;verticalAlign=middle;spacing=8;" value="Início / inicializar&lt;br&gt;Raspberry Pi e verificar sensores" vertex="1">
+          <mxGeometry height="80" width="360" x="520" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="emerg" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=12;align=center;verticalAlign=middle;spacing=6;" value="Emergência física ativa?" vertex="1">
+          <mxGeometry height="115" width="230" x="600" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="stop" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE4D6;strokeColor=#C0504D;fontSize=12;align=center;verticalAlign=middle;spacing=6;" value="Circuito físico corta o acionamento perigoso;&lt;br&gt;registar estado e exigir rearme manual;&lt;br&gt;não retomar automaticamente" vertex="1">
+          <mxGeometry height="110" width="300" x="1030" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="safecheck" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=12;align=center;verticalAlign=middle;spacing=6;" value="Rearme efetuado e verificação&lt;br&gt;de segurança concluída?" vertex="1">
+          <mxGeometry height="115" width="230" x="1030" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="pause" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=12;align=center;verticalAlign=middle;spacing=6;" value="Pausa solicitada remotamente?" vertex="1">
+          <mxGeometry height="115" width="230" x="600" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="cycle" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=12;align=center;verticalAlign=middle;spacing=6;" value="Existe ciclo em curso?" vertex="1">
+          <mxGeometry height="115" width="230" x="600" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="finish" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#456B86;fontSize=13;align=center;verticalAlign=middle;spacing=8;" value="Concluir ciclo atual e&lt;br&gt;colocar mecanismo em posição segura" vertex="1">
+          <mxGeometry height="90" width="300" x="900" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="paused" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#456B86;fontSize=13;align=center;verticalAlign=middle;spacing=8;" value="Permanecer em pausa;&lt;br&gt;aguardar novo comando" vertex="1">
+          <mxGeometry height="90" width="300" x="900" y="690" as="geometry" />
+        </mxCell>
+        <mxCell id="presence" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=12;align=center;verticalAlign=middle;spacing=6;" value="Foi detetado um resíduo?" vertex="1">
+          <mxGeometry height="115" width="230" x="600" y="690" as="geometry" />
+        </mxCell>
+        <mxCell id="door" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#456B86;fontSize=13;align=center;verticalAlign=middle;spacing=8;" value="Fechar porta de entrada&lt;br&gt;e confirmar sensor de fecho" vertex="1">
+          <mxGeometry height="90" width="300" x="550" y="840" as="geometry" />
+        </mxCell>
+        <mxCell id="capture" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#456B86;fontSize=13;align=center;verticalAlign=middle;spacing=8;" value="Captar imagem e ler sensores&lt;br&gt;(presença + indutivo)" vertex="1">
+          <mxGeometry height="90" width="300" x="550" y="980" as="geometry" />
+        </mxCell>
+        <mxCell id="class" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E2F0D9;strokeColor=#548235;fontSize=13;align=center;verticalAlign=middle;spacing=8;" value="Classificação híbrida local&lt;br&gt;(Python + IA + sensores)" vertex="1">
+          <mxGeometry height="90" width="300" x="550" y="1120" as="geometry" />
+        </mxCell>
+        <mxCell id="conf" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=12;align=center;verticalAlign=middle;spacing=6;" value="Classificação fiável?" vertex="1">
+          <mxGeometry height="115" width="230" x="600" y="1260" as="geometry" />
+        </mxCell>
+        <mxCell id="retry" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#456B86;fontSize=13;align=center;verticalAlign=middle;spacing=8;" value="Obter nova leitura útil&lt;br&gt;e repetir análise uma vez" vertex="1">
+          <mxGeometry height="90" width="300" x="100" y="1260" as="geometry" />
+        </mxCell>
+        <mxCell id="uncertain" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE4D6;strokeColor=#C0504D;fontSize=12;align=center;verticalAlign=middle;spacing=6;" value="Devolver resíduo ao utilizador;&lt;br&gt;registar incerteza e alertar;&lt;br&gt;continuar disponível para outros resíduos" vertex="1">
+          <mxGeometry height="90" width="300" x="100" y="1430" as="geometry" />
+        </mxCell>
+        <mxCell id="dest" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#456B86;fontSize=13;align=center;verticalAlign=middle;spacing=8;" value="Verificar categoria e&lt;br&gt;estado do compartimento" vertex="1">
+          <mxGeometry height="90" width="300" x="950" y="1260" as="geometry" />
+        </mxCell>
+        <mxCell id="full" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=12;align=center;verticalAlign=middle;spacing=6;" value="Destino cheio (&gt;=95%)?" vertex="1">
+          <mxGeometry height="115" width="230" x="1000" y="1410" as="geometry" />
+        </mxCell>
+        <mxCell id="return" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE4D6;strokeColor=#C0504D;fontSize=12;align=center;verticalAlign=middle;spacing=6;" value="Devolver resíduo; bloquear apenas&lt;br&gt;a categoria cujo compartimento está cheio;&lt;br&gt;outras categorias continuam disponíveis" vertex="1">
+          <mxGeometry height="90" width="230" x="1250" y="1570" as="geometry" />
+        </mxCell>
+        <mxCell id="gate" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#456B86;fontSize=13;align=center;verticalAlign=middle;spacing=8;" value="Posicionar comporta numa das&lt;br&gt;4 posições; confirmar fim de curso" vertex="1">
+          <mxGeometry height="90" width="330" x="650" y="1570" as="geometry" />
+        </mxCell>
+        <mxCell id="pass" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=12;align=center;verticalAlign=middle;spacing=6;" value="Sensor de passagem confirma&lt;br&gt;chegada ao destino?" vertex="1">
+          <mxGeometry height="115" width="230" x="650" y="1710" as="geometry" />
+        </mxCell>
+        <mxCell id="fault" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE4D6;strokeColor=#C0504D;fontSize=12;align=center;verticalAlign=middle;spacing=6;" value="Falha persistente / encravamento:&lt;br&gt;parar em segurança, bloquear nova entrada,&lt;br&gt;registar falha e alertar" vertex="1">
+          <mxGeometry height="100" width="350" x="1050" y="1710" as="geometry" />
+        </mxCell>
+        <mxCell id="record" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E2F0D9;strokeColor=#548235;fontSize=13;align=center;verticalAlign=middle;spacing=8;" value="Registar resultado, níveis e evento localmente;&lt;br&gt;publicar MQTT ou guardar em SQLite;&lt;br&gt;terminar ciclo atual" vertex="1">
+          <mxGeometry height="90" width="480" x="550" y="1850" as="geometry" />
+        </mxCell>
+        <mxCell id="f0" edge="1" parent="1" source="start" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="emerg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f1" edge="1" parent="1" source="emerg" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="stop" value="Sim">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f2" edge="1" parent="1" source="emerg" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="pause" value="Não">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f3" edge="1" parent="1" source="stop" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="safecheck">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f4" edge="1" parent="1" source="safecheck" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="start" value="Sim — após validação">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f5" edge="1" parent="1" source="safecheck" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="stop" value="Não">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f6" edge="1" parent="1" source="pause" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="cycle" value="Sim">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f7" edge="1" parent="1" source="pause" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="presence" value="Não">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f8" edge="1" parent="1" source="cycle" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="finish" value="Sim">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f9" edge="1" parent="1" source="cycle" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="paused" value="Não">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f10" edge="1" parent="1" source="finish" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="paused">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f11" edge="1" parent="1" source="paused" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="presence" value="Retoma autorizada">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f12" edge="1" parent="1" source="presence" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="door" value="Sim">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f13" edge="1" parent="1" source="presence" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="start" value="Não">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f14" edge="1" parent="1" source="door" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="capture" value="Porta fechada">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f15" edge="1" parent="1" source="capture" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="class">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f16" edge="1" parent="1" source="class" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="conf">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f17" edge="1" parent="1" source="conf" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="dest" value="Sim">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f18" edge="1" parent="1" source="conf" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="retry" value="Não">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f19" edge="1" parent="1" source="retry" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="uncertain" value="Continua incerta">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f20" edge="1" parent="1" source="retry" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="dest" value="Agora fiável">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f21" edge="1" parent="1" source="dest" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="full">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f22" edge="1" parent="1" source="full" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="return" value="Sim">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f23" edge="1" parent="1" source="full" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="gate" value="Não">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f24" edge="1" parent="1" source="gate" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="pass">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f25" edge="1" parent="1" source="pass" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="record" value="Sim">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f26" edge="1" parent="1" source="pass" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="fault" value="Não">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f27" edge="1" parent="1" source="return" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="record" value="Resíduo devolvido">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f28" edge="1" parent="1" source="uncertain" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="record" value="Resíduo devolvido">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f29" edge="1" parent="1" source="fault" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="fault" value="Falha detetada: requer intervenção">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=12;align=center;verticalAlign=middle;spacing=6;" value="REGRAS PERMANENTES&lt;br&gt;• Se um compartimento estiver cheio, bloquear apenas essa categoria; os outros materiais continuam disponíveis.&lt;br&gt;• Nunca encaminhar um resíduo para uma categoria errada.&lt;br&gt;• Falha de rede/servidor: o controlo local continua; eventos ficam em SQLite e sincronizam depois.&lt;br&gt;• Falha persistente ou encravamento: bloquear nova entrada até intervenção e validação.&lt;br&gt;• Falha de energia: mecanismo retido mecanicamente em posição segura; após retorno, validar fins de curso e sensores; sem retoma automática." vertex="1">
+          <mxGeometry height="170" width="390" x="80" y="1050" as="geometry" />
+        </mxCell>
+        <mxCell id="maint" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE4D6;strokeColor=#C0504D;fontSize=12;align=center;verticalAlign=middle;spacing=6;" value="Aguardar intervenção técnica;&lt;br&gt;corrigir falha e validar sensores,&lt;br&gt;comporta e circuito de segurança" vertex="1">
+          <mxGeometry height="110" width="350" x="1050" y="1870" as="geometry" />
+        </mxCell>
+        <mxCell id="f30" edge="1" parent="1" source="record" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="start" value="Novo ciclo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f31" edge="1" parent="1" source="fault" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="maint" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f32" edge="1" parent="1" source="maint" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="start" value="Após reparação e validação">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

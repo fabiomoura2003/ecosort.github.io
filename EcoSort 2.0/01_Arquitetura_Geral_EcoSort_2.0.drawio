@@ -1,0 +1,79 @@
+<mxfile host="app.diagrams.net" agent="ChatGPT">
+  <diagram id="ecosort21" name="Arquitetura Geral EcoSort 2.1">
+    <mxGraphModel dx="1759" dy="948" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#17324D;" value="EcoSort 2.0 — Arquitetura Geral do Sistema" vertex="1">
+          <mxGeometry height="50" width="1000" x="400" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="physical" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#456B86;fontSize=13;align=center;verticalAlign=middle;spacing=8;" value="CAMADA FÍSICA — CADA MÁQUINA&lt;br&gt;&lt;b&gt;Entrada e identificação&lt;/b&gt;&lt;br&gt;Sensor fotoelétrico de presença · porta com sensor de fecho&lt;br&gt;Câmara Pi Camera Module 3 · iluminação LED&lt;br&gt;Sensor indutivo de metal" vertex="1">
+          <mxGeometry height="210" width="360" x="40" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="mechanism" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#456B86;fontSize=13;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;Separação e confirmação&lt;/b&gt;&lt;br&gt;Comporta reversível + atuador dimensionado: 4 posições&lt;br&gt;Plástico/metal · Papel/cartão · Vidro · Devolução&lt;br&gt;4 fins de curso · 3 sensores de passagem&lt;br&gt;3 sensores de nível" vertex="1">
+          <mxGeometry height="210" width="360" x="40" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="local" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E2F0D9;strokeColor=#548235;fontSize=13;align=center;verticalAlign=middle;spacing=8;" value="CONTROLO LOCAL — UM POR MÁQUINA&lt;br&gt;&lt;b&gt;Raspberry Pi 4 (referência inicial)&lt;/b&gt;&lt;br&gt;Python: ciclo, sensores e atuadores&lt;br&gt;IA local: classificação híbrida&lt;br&gt;SQLite: registos e eventos pendentes&lt;br&gt;Monitoriza o contacto auxiliar do relé de segurança" vertex="1">
+          <mxGeometry height="220" width="390" x="500" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="safety" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE4D6;strokeColor=#C0504D;fontSize=12;align=center;verticalAlign=middle;spacing=6;" value="&lt;b&gt;Circuito físico de segurança&lt;/b&gt;&lt;br&gt;Botão de emergência + relé de segurança&lt;br&gt;Corta diretamente a alimentação/enable dos atuadores perigosos&lt;br&gt;Independente do Raspberry Pi, MQTT e Node-RED&lt;br&gt;Rearme manual; validação antes de retomar" vertex="1">
+          <mxGeometry height="170" width="390" x="500" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="broker" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=12;align=center;verticalAlign=middle;spacing=6;" value="SERVIDOR CENTRAL NAS INSTALAÇÕES&lt;br&gt;&lt;b&gt;Mosquitto — Broker MQTT&lt;/b&gt;&lt;br&gt;Encaminha mensagens entre publicadores e subscritores" vertex="1">
+          <mxGeometry height="130" width="330" x="1030" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="nr" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#456B86;fontSize=13;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;Node-RED&lt;/b&gt;&lt;br&gt;Supervisão e automação&lt;br&gt;Alertas, validação de comandos,&lt;br&gt;sincronização e dashboard" vertex="1">
+          <mxGeometry height="170" width="330" x="1030" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="db" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#456B86;fontSize=13;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;PostgreSQL&lt;/b&gt;&lt;br&gt;Base de dados central&lt;br&gt;Histórico agregado de todas as máquinas" vertex="1">
+          <mxGeometry height="130" width="330" x="1030" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="dash" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E2F0D9;strokeColor=#548235;fontSize=13;align=center;verticalAlign=middle;spacing=8;" value="&lt;b&gt;Dashboard central&lt;/b&gt;&lt;br&gt;Visão geral · Compartimentos · Monitorização&lt;br&gt;Alertas e histórico · Controlo e definições&lt;br&gt;Operador / Administrador" vertex="1">
+          <mxGeometry height="200" width="300" x="1450" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="remote" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=12;align=center;verticalAlign=middle;spacing=6;" value="&lt;b&gt;Acesso administrativo&lt;/b&gt;&lt;br&gt;VPN + SSH para manutenção&lt;br&gt;Não é o canal normal dos sensores&lt;br&gt;Node-RED não exposto diretamente à Internet" vertex="1">
+          <mxGeometry height="150" width="300" x="1450" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="resilience" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE4D6;strokeColor=#C0504D;fontSize=12;align=center;verticalAlign=middle;spacing=6;" value="&lt;b&gt;Autonomia e recuperação&lt;/b&gt;&lt;br&gt;Falha de servidor/MQTT: a máquina continua localmente.&lt;br&gt;Eventos ficam em SQLite e sincronizam após reconexão.&lt;br&gt;Comandos remotos antigos expiram e não são executados.&lt;br&gt;Falha do Pi: máquina não opera normalmente; mecanismo fica seguro." vertex="1">
+          <mxGeometry height="180" width="850" x="500" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" edge="1" parent="1" source="physical" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="local" value="Sensores / imagem / estado">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="mechanism" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="local" value="Comandos locais / confirmações">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="safety" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="local" value="Contacto auxiliar: sinaliza estado de emergência ao Pi">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="local" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="broker" value="Telemetria, alertas e eventos">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="broker" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="nr" value="Publicação / subscrição MQTT">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="nr" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="db" value="Persistência central">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="nr" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="dash" value="Dados, alertas e comandos">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="dash" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="nr" value="Pausa / retoma autorizadas">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="remote" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="local" value="Administração via VPN/SSH">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="local" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="resilience" value="Controlo local e fila SQLite">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="broker" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="resilience" value="Reconexão e sincronização">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="safety" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#C0504D;strokeWidth=2;fontSize=11;labelBackgroundColor=#FFFFFF;" target="mechanism" value="Corte físico direto do acionamento">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

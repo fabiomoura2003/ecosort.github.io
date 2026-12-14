@@ -1,0 +1,295 @@
+<mxfile host="app.diagrams.net" agent="ChatGPT">
+  <diagram id="seq21lifelines" name="Diagrama de Sequência EcoSort 2.1">
+    <mxGraphModel dx="3365" dy="1813" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1900" pageHeight="2150" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#17324D;" value="EcoSort 2.0 — Diagrama de Sequência" vertex="1">
+          <mxGeometry height="55" width="1200" x="350" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="actor_user" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#456B86;fontSize=13;align=center;verticalAlign=middle;spacing=6;" value="Utilizador /&lt;br&gt;Dashboard" vertex="1">
+          <mxGeometry height="75" width="175" x="60" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="lifeline_user" edge="1" parent="1" style="edgeStyle=none;html=1;dashed=1;dashPattern=6 6;strokeColor=#7F8C8D;strokeWidth=2;startArrow=none;endArrow=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="147" y="175" as="sourcePoint" />
+            <mxPoint x="147" y="1910" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="actor_nr" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#456B86;fontSize=13;align=center;verticalAlign=middle;spacing=6;" value="Node-RED" vertex="1">
+          <mxGeometry height="75" width="175" x="285" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="lifeline_nr" edge="1" parent="1" style="edgeStyle=none;html=1;dashed=1;dashPattern=6 6;strokeColor=#7F8C8D;strokeWidth=2;startArrow=none;endArrow=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="372" y="175" as="sourcePoint" />
+            <mxPoint x="372" y="1910" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="actor_mq" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#456B86;fontSize=13;align=center;verticalAlign=middle;spacing=6;" value="Mosquitto&lt;br&gt;(broker MQTT)" vertex="1">
+          <mxGeometry height="75" width="175" x="510" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="lifeline_mq" edge="1" parent="1" style="edgeStyle=none;html=1;dashed=1;dashPattern=6 6;strokeColor=#7F8C8D;strokeWidth=2;startArrow=none;endArrow=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="597" y="175" as="sourcePoint" />
+            <mxPoint x="597" y="1910" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="actor_pi" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#456B86;fontSize=13;align=center;verticalAlign=middle;spacing=6;" value="Raspberry Pi&lt;br&gt;Python + IA + SQLite" vertex="1">
+          <mxGeometry height="75" width="175" x="735" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="lifeline_pi" edge="1" parent="1" style="edgeStyle=none;html=1;dashed=1;dashPattern=6 6;strokeColor=#7F8C8D;strokeWidth=2;startArrow=none;endArrow=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="822" y="175" as="sourcePoint" />
+            <mxPoint x="822" y="1910" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="actor_cam" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#456B86;fontSize=13;align=center;verticalAlign=middle;spacing=6;" value="Câmara" vertex="1">
+          <mxGeometry height="75" width="175" x="960" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="lifeline_cam" edge="1" parent="1" style="edgeStyle=none;html=1;dashed=1;dashPattern=6 6;strokeColor=#7F8C8D;strokeWidth=2;startArrow=none;endArrow=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1047" y="175" as="sourcePoint" />
+            <mxPoint x="1047" y="1910" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="actor_sens" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#456B86;fontSize=13;align=center;verticalAlign=middle;spacing=6;" value="Sensores&lt;br&gt;presença / metal / nível / passagem" vertex="1">
+          <mxGeometry height="75" width="175" x="1185" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="lifeline_sens" edge="1" parent="1" style="edgeStyle=none;html=1;dashed=1;dashPattern=6 6;strokeColor=#7F8C8D;strokeWidth=2;startArrow=none;endArrow=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1272" y="175" as="sourcePoint" />
+            <mxPoint x="1272" y="1910" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="actor_act" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#456B86;fontSize=13;align=center;verticalAlign=middle;spacing=6;" value="Atuadores&lt;br&gt;porta / comporta" vertex="1">
+          <mxGeometry height="75" width="175" x="1410" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="lifeline_act" edge="1" parent="1" style="edgeStyle=none;html=1;dashed=1;dashPattern=6 6;strokeColor=#7F8C8D;strokeWidth=2;startArrow=none;endArrow=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1497" y="175" as="sourcePoint" />
+            <mxPoint x="1497" y="1910" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="actor_safe" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EAF2F8;strokeColor=#456B86;fontSize=13;align=center;verticalAlign=middle;spacing=6;" value="Circuito de&lt;br&gt;segurança" vertex="1">
+          <mxGeometry height="75" width="175" x="1635" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="lifeline_safe" edge="1" parent="1" style="edgeStyle=none;html=1;dashed=1;dashPattern=6 6;strokeColor=#7F8C8D;strokeWidth=2;startArrow=none;endArrow=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1722" y="175" as="sourcePoint" />
+            <mxPoint x="1722" y="1910" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_0" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#456B86;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;" value="1. Utilizador coloca um resíduo na entrada">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="147" y="230" as="sourcePoint" />
+            <mxPoint x="822" y="230" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_1" edge="1" parent="1" style="edgeStyle=none;html=1;dashed=1;dashPattern=4 4;strokeColor=#548235;strokeWidth=1.5;endArrow=open;fontSize=11;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;" value="2. Presença detetada">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1272" y="285" as="sourcePoint" />
+            <mxPoint x="822" y="285" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_2" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#456B86;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;" value="3. Fechar porta de entrada">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="822" y="340" as="sourcePoint" />
+            <mxPoint x="1497" y="340" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_3" edge="1" parent="1" style="edgeStyle=none;html=1;dashed=1;dashPattern=4 4;strokeColor=#548235;strokeWidth=1.5;endArrow=open;fontSize=11;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;" value="4. Confirmar porta fechada">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1497" y="395" as="sourcePoint" />
+            <mxPoint x="1272" y="395" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_4" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#456B86;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;" value="5. Pedir captura de imagem">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="822" y="450" as="sourcePoint" />
+            <mxPoint x="1047" y="450" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_5" edge="1" parent="1" style="edgeStyle=none;html=1;dashed=1;dashPattern=4 4;strokeColor=#548235;strokeWidth=1.5;endArrow=open;fontSize=11;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;" value="6. Enviar imagem captada">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1047" y="505" as="sourcePoint" />
+            <mxPoint x="822" y="505" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_6" edge="1" parent="1" style="edgeStyle=none;html=1;dashed=1;dashPattern=4 4;strokeColor=#548235;strokeWidth=1.5;endArrow=open;fontSize=11;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;" value="7. Enviar leitura indutiva e estados dos sensores">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1272" y="560" as="sourcePoint" />
+            <mxPoint x="822" y="560" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="self_7_a" edge="1" parent="1" style="edgeStyle=none;html=1;dashed=1;dashPattern=6 6;strokeColor=#7F8C8D;strokeWidth=2;startArrow=none;endArrow=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="822" y="615" as="sourcePoint" />
+            <mxPoint x="864" y="615" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="self_7_b" edge="1" parent="1" style="edgeStyle=none;html=1;dashed=1;dashPattern=6 6;strokeColor=#7F8C8D;strokeWidth=2;startArrow=none;endArrow=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="864" y="615" as="sourcePoint" />
+            <mxPoint x="864" y="635" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="self_7_c" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#456B86;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;" value="8. Python combina imagem e leituras; IA calcula categoria/confiança">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="864" y="635" as="sourcePoint" />
+            <mxPoint x="822" y="635" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="self_8_a" edge="1" parent="1" style="edgeStyle=none;html=1;dashed=1;dashPattern=6 6;strokeColor=#7F8C8D;strokeWidth=2;startArrow=none;endArrow=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="822" y="670" as="sourcePoint" />
+            <mxPoint x="864" y="670" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="self_8_b" edge="1" parent="1" style="edgeStyle=none;html=1;dashed=1;dashPattern=6 6;strokeColor=#7F8C8D;strokeWidth=2;startArrow=none;endArrow=none;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="864" y="670" as="sourcePoint" />
+            <mxPoint x="864" y="690" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="self_8_c" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#456B86;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;" value="9. Repetir análise se existir nova leitura útil">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="864" y="690" as="sourcePoint" />
+            <mxPoint x="822" y="690" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_9" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#456B86;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;" value="10. Consultar nível do compartimento de destino">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="822" y="725" as="sourcePoint" />
+            <mxPoint x="1272" y="725" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_10" edge="1" parent="1" style="edgeStyle=none;html=1;dashed=1;dashPattern=4 4;strokeColor=#548235;strokeWidth=1.5;endArrow=open;fontSize=11;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;" value="11. Devolver nível e estado do compartimento">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1272" y="780" as="sourcePoint" />
+            <mxPoint x="822" y="780" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_11" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#456B86;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;" value="12. Posicionar comporta no destino ou devolução">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="822" y="835" as="sourcePoint" />
+            <mxPoint x="1497" y="835" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_12" edge="1" parent="1" style="edgeStyle=none;html=1;dashed=1;dashPattern=4 4;strokeColor=#548235;strokeWidth=1.5;endArrow=open;fontSize=11;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;" value="13. Fim de curso confirma posição">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1497" y="890" as="sourcePoint" />
+            <mxPoint x="822" y="890" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_13" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#456B86;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;" value="14. Autorizar encaminhamento">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="822" y="945" as="sourcePoint" />
+            <mxPoint x="1497" y="945" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_14" edge="1" parent="1" style="edgeStyle=none;html=1;dashed=1;dashPattern=4 4;strokeColor=#548235;strokeWidth=1.5;endArrow=open;fontSize=11;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;" value="15. Sensor de passagem confirma destino">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1272" y="1000" as="sourcePoint" />
+            <mxPoint x="822" y="1000" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_15" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#456B86;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;" value="16. Publicar resultado, estado, níveis e alertas via MQTT">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="822" y="1055" as="sourcePoint" />
+            <mxPoint x="597" y="1055" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_16" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#456B86;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;" value="17. Broker encaminha mensagens para Node-RED">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="597" y="1110" as="sourcePoint" />
+            <mxPoint x="372" y="1110" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_17" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#456B86;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;" value="18. Dashboard atualiza estado e histórico">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="372" y="1165" as="sourcePoint" />
+            <mxPoint x="147" y="1165" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_18" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#456B86;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;" value="19. Operador solicita pausa/retoma">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="147" y="1220" as="sourcePoint" />
+            <mxPoint x="372" y="1220" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_19" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#456B86;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;" value="20. Publicar comando autorizado com ID e validade">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="372" y="1275" as="sourcePoint" />
+            <mxPoint x="597" y="1275" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_20" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#456B86;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;" value="21. Entregar comando; Pi valida e confirma">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="597" y="1330" as="sourcePoint" />
+            <mxPoint x="822" y="1330" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="safety_note" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=12;align=left;verticalAlign=middle;spacing=8;" value="REGRAS DE SEGURANÇA E EXCEÇÕES&lt;br&gt;• O botão e o relé de segurança interrompem diretamente os movimentos perigosos, sem depender de software ou rede.&lt;br&gt;• O Raspberry Pi recebe apenas o estado auxiliar e comunica-o ao dashboard quando possível.&lt;br&gt;• Falha do servidor/MQTT: o Pi continua a operação local, guarda eventos em SQLite e sincroniza depois.&lt;br&gt;• Comandos remotos antigos expiram; não são executados após reconexão.&lt;br&gt;• Após falha de energia, o mecanismo deve permanecer retido mecanicamente em posição segura; validar fins de curso e sensores antes de retomar. Nunca retoma automaticamente." vertex="1">
+          <mxGeometry height="125" width="1710" x="80" y="1980" as="geometry" />
+        </mxCell>
+        <mxCell id="msg_21" edge="1" parent="1" style="edgeStyle=none;html=1;dashed=1;dashPattern=4 4;strokeColor=#548235;strokeWidth=1.5;endArrow=open;fontSize=11;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;" value="22. Pi devolve confirmação de execução/recusa do comando">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="822" y="1385" as="sourcePoint" />
+            <mxPoint x="597" y="1385" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_22" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#456B86;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;" value="23. Broker encaminha confirmação para Node-RED">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="597" y="1440" as="sourcePoint" />
+            <mxPoint x="372" y="1440" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_23" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#456B86;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;" value="24. Dashboard atualiza estado do comando">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="372" y="1495" as="sourcePoint" />
+            <mxPoint x="147" y="1495" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="emergency_scenario" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE4D6;strokeColor=#C0504D;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=6;" value="CENÁRIO ALTERNATIVO — ATIVAÇÃO DA EMERGÊNCIA FÍSICA" vertex="1">
+          <mxGeometry height="55" width="1000" x="450" y="1550" as="geometry" />
+        </mxCell>
+        <mxCell id="msg_24" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#456B86;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;" value="25. Operador pressiona o botão físico de emergência">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="147" y="1640" as="sourcePoint" />
+            <mxPoint x="1722" y="1640" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_25" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#456B86;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;" value="26. Relé de segurança corta diretamente o acionamento perigoso">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1722" y="1695" as="sourcePoint" />
+            <mxPoint x="1497" y="1695" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_26" edge="1" parent="1" style="edgeStyle=none;html=1;dashed=1;dashPattern=4 4;strokeColor=#548235;strokeWidth=1.5;endArrow=open;fontSize=11;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;" value="27. Contacto auxiliar sinaliza emergência ao Raspberry Pi">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1722" y="1750" as="sourcePoint" />
+            <mxPoint x="822" y="1750" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_27" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#456B86;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;" value="28. Pi regista localmente e publica estado de emergência">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="822" y="1805" as="sourcePoint" />
+            <mxPoint x="597" y="1805" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_28" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#456B86;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;" value="29. Mosquitto encaminha o estado para Node-RED">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="597" y="1860" as="sourcePoint" />
+            <mxPoint x="372" y="1860" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="msg_29" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#456B86;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;align=center;verticalAlign=bottom;" value="30. Dashboard apresenta emergência e bloqueia retoma remota">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="372" y="1905" as="sourcePoint" />
+            <mxPoint x="147" y="1905" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

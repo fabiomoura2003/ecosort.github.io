@@ -1,0 +1,76 @@
+<mxfile host="app.diagrams.net" agent="ChatGPT">
+  <diagram id="ecosort21" name="Modelo de Dados EcoSort 2.1">
+    <mxGraphModel dx="2211" dy="1191" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1900" pageHeight="1300" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#17324D;" value="EcoSort 2.0 — Modelo Lógico da Base de Dados Central" vertex="1">
+          <mxGeometry height="50" width="1100" x="400" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="maquinas" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7FA;strokeColor=#456B86;fontSize=12;align=left;verticalAlign=top;spacing=8;" value="&lt;b&gt;MAQUINAS&lt;/b&gt;&lt;br&gt;&lt;b&gt;PK&lt;/b&gt; id_maquina&lt;br&gt;codigo_unico&lt;br&gt;localizacao&lt;br&gt;estado&lt;br&gt;versao_software" vertex="1">
+          <mxGeometry height="180" width="300" x="80" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="comp" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7FA;strokeColor=#456B86;fontSize=12;align=left;verticalAlign=top;spacing=8;" value="&lt;b&gt;COMPARTIMENTOS&lt;/b&gt;&lt;br&gt;&lt;b&gt;PK&lt;/b&gt; id_compartimento&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; id_maquina&lt;br&gt;tipo_material&lt;br&gt;nivel_atual&lt;br&gt;capacidade&lt;br&gt;estado" vertex="1">
+          <mxGeometry height="210" width="320" x="500" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="leit" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7FA;strokeColor=#456B86;fontSize=12;align=left;verticalAlign=top;spacing=8;" value="&lt;b&gt;LEITURAS_COMPARTIMENTOS&lt;/b&gt;&lt;br&gt;&lt;b&gt;PK&lt;/b&gt; id_leitura&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; id_compartimento&lt;br&gt;data_hora&lt;br&gt;nivel_enchimento&lt;br&gt;estado" vertex="1">
+          <mxGeometry height="190" width="350" x="970" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="reg" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7FA;strokeColor=#456B86;fontSize=12;align=left;verticalAlign=top;spacing=8;" value="&lt;b&gt;REGISTOS&lt;/b&gt;&lt;br&gt;&lt;b&gt;PK&lt;/b&gt; id_registo&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; id_maquina&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; id_compartimento (NULL)&lt;br&gt;data_hora&lt;br&gt;categoria_residuo&lt;br&gt;destino_previsto&lt;br&gt;tempo_encaminhamento&lt;br&gt;resultado&lt;br&gt;confianca_classificacao&lt;br&gt;tentativas_identificacao&lt;br&gt;detalhe_erro" vertex="1">
+          <mxGeometry height="300" width="350" x="80" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="alert" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7FA;strokeColor=#456B86;fontSize=12;align=left;verticalAlign=top;spacing=8;" value="&lt;b&gt;ALERTAS&lt;/b&gt;&lt;br&gt;&lt;b&gt;PK&lt;/b&gt; id_alerta&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; id_maquina&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; id_compartimento (NULL)&lt;br&gt;data_hora&lt;br&gt;tipo_alerta&lt;br&gt;nivel&lt;br&gt;descricao&lt;br&gt;estado_alerta&lt;br&gt;chave_deduplicacao" vertex="1">
+          <mxGeometry height="260" width="350" x="570" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="cmd" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7FA;strokeColor=#456B86;fontSize=12;align=left;verticalAlign=top;spacing=8;" value="&lt;b&gt;COMANDOS&lt;/b&gt;&lt;br&gt;&lt;b&gt;PK&lt;/b&gt; id_comando&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; id_maquina&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; id_utilizador (NULL)&lt;br&gt;data_hora&lt;br&gt;tipo_comando&lt;br&gt;origem&lt;br&gt;estado_execucao&lt;br&gt;expira_em&lt;br&gt;uuid_comando" vertex="1">
+          <mxGeometry height="290" width="340" x="1070" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="users" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7FA;strokeColor=#456B86;fontSize=12;align=left;verticalAlign=top;spacing=8;" value="&lt;b&gt;UTILIZADORES&lt;/b&gt;&lt;br&gt;&lt;b&gt;PK&lt;/b&gt; id_utilizador&lt;br&gt;nome_utilizador&lt;br&gt;hash_palavra_passe&lt;br&gt;perfil&lt;br&gt;ativo&lt;br&gt;ultimo_login" vertex="1">
+          <mxGeometry height="190" width="330" x="80" y="900" as="geometry" />
+        </mxCell>
+        <mxCell id="audit" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7FA;strokeColor=#456B86;fontSize=12;align=left;verticalAlign=top;spacing=8;" value="&lt;b&gt;REGISTO_AUDITORIA&lt;/b&gt;&lt;br&gt;&lt;b&gt;PK&lt;/b&gt; id_auditoria&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; id_utilizador (NULL)&lt;br&gt;data_hora&lt;br&gt;acao&lt;br&gt;resultado&lt;br&gt;detalhes" vertex="1">
+          <mxGeometry height="190" width="330" x="560" y="900" as="geometry" />
+        </mxCell>
+        <mxCell id="maint" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7FA;strokeColor=#456B86;fontSize=12;align=left;verticalAlign=top;spacing=8;" value="&lt;b&gt;MANUTENCOES&lt;/b&gt;&lt;br&gt;&lt;b&gt;PK&lt;/b&gt; id_manutencao&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; id_maquina&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; id_utilizador (NULL)&lt;br&gt;componente&lt;br&gt;data_hora&lt;br&gt;tipo_intervencao&lt;br&gt;descricao&lt;br&gt;responsavel_externo" vertex="1">
+          <mxGeometry height="270" width="350" x="1050" y="900" as="geometry" />
+        </mxCell>
+        <mxCell id="rel0" edge="1" parent="1" source="maquinas" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="comp" value="1 : N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel1" edge="1" parent="1" source="comp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="leit" value="1 : N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel2" edge="1" parent="1" source="maquinas" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="reg" value="1 : N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel3" edge="1" parent="1" source="comp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="reg" value="1 : N (opcional)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel4" edge="1" parent="1" source="maquinas" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="alert" value="1 : N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel5" edge="1" parent="1" source="comp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="alert" value="1 : N (opcional)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel6" edge="1" parent="1" source="maquinas" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="cmd" value="1 : N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel7" edge="1" parent="1" source="maquinas" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="maint" value="1 : N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel8" edge="1" parent="1" source="users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="audit" value="1 : N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dbnote" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=12;align=center;verticalAlign=middle;spacing=6;" value="BASE DE DADOS LOCAL E REGRAS&lt;br&gt;SQLite em cada Raspberry Pi: eventos pendentes com UUID, tipo_evento, tópico, payload JSON, data_criacao, estado, tentativas e data_sincronizacao. Sincronização para o servidor central quando a ligação regressa.&lt;br&gt;&lt;br&gt;MODELO CENTRAL&lt;br&gt;• A categoria e o destino ficam em REGISTOS; não é necessária uma tabela RESIDUOS separada.&lt;br&gt;• id_compartimento em REGISTOS e ALERTAS é NULL quando o evento não está associado a um compartimento.&lt;br&gt;• id_utilizador em COMANDOS é NULL para comandos automáticos/sistema.&lt;br&gt;• id_utilizador em MANUTENCOES é NULL quando a intervenção é feita por entidade externa; registar o nome em responsavel_externo.&lt;br&gt;• MAQUINAS identifica cada unidade (ES001, ES002, ...)." vertex="1">
+          <mxGeometry height="690" width="350" x="1480" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="rel9" edge="1" parent="1" source="users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="cmd" value="1 : N (opcional)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel10" edge="1" parent="1" source="users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#456B86;fontSize=11;labelBackgroundColor=#FFFFFF;" target="maint" value="1 : N (opcional)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
