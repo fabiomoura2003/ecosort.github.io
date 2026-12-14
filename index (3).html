@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EcoSort 2.0 — sistema inteligente de identificação, separação e monitorização de resíduos.">
+  <meta name="theme-color" content="#101815">
+  <title>EcoSort 2.0 | Reciclagem inteligente</title>
+  <style>
+    :root{
+      --bg:#0b100e;--panel:#121b17;--panel2:#17231d;--line:rgba(222,245,230,.11);
+      --text:#edf5ef;--muted:#a3b3a8;--green:#a5ef72;--green2:#67c94b;
+      --yellow:#f2c45e;--red:#ff7474;--radius:22px;--max:1160px;
+      --shadow:0 24px 70px rgba(0,0,0,.28)
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(ellipse at 80% -10%,rgba(103,201,75,.13),transparent 36%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+    .nav{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.04em;font-size:1.18rem}
+    .logo{width:37px;height:37px;border-radius:12px;background:var(--green);display:grid;place-items:center;color:#10200f;font-weight:900;font-size:1.15rem}
+    .brand small{display:block;color:var(--muted);font-size:.64rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;margin-top:-3px}
+    .navlinks{display:flex;align-items:center;gap:27px;color:#c3d0c7;font-size:.88rem}
+    .navlinks a:hover{color:var(--green)}
+    .navright{display:flex;align-items:center;gap:12px}
+    .lang{background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 11px;cursor:pointer;font-size:.78rem}
+    .menu{display:none;background:none;border:0;color:var(--text);font-size:1.5rem}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 18px;border-radius:999px;background:var(--green);color:#142010;font-weight:800;font-size:.9rem;border:1px solid var(--green);transition:.2s}
+    .btn:hover{transform:translateY(-2px);background:#b7fa8a}
+    .btn.ghost{background:transparent;color:var(--text);border-color:var(--line)}
+    .btn.ghost:hover{border-color:var(--green);color:var(--green)}
+    .hero{padding:90px 0 76px;display:grid;grid-template-columns:1.08fr .92fr;gap:55px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--green);font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.14em}
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 14px var(--green)}
+    h1{font-size:clamp(2.8rem,6vw,5.25rem);line-height:.99;letter-spacing:-.065em;margin:22px 0}
+    h1 span{color:var(--green)}
+    .lead{font-size:1.12rem;color:#b9c8bf;max-width:580px;line-height:1.75}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+    .hero-note{display:flex;gap:22px;margin-top:37px;color:var(--muted);font-size:.8rem}
+    .hero-note strong{display:block;color:var(--text);font-size:1.05rem}
+    .machine-card{position:relative;background:linear-gradient(145deg,#1c2a22,#101713);border:1px solid rgba(165,239,114,.2);border-radius:30px;padding:24px;box-shadow:var(--shadow);overflow:hidden}
+    .machine-card:before{content:"";position:absolute;width:270px;height:270px;border-radius:50%;background:rgba(165,239,114,.12);filter:blur(70px);right:-70px;top:-80px}
+    .machine-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+    .machine-top span{font-size:.72rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+    .live{font-size:.72rem;color:var(--green);background:rgba(165,239,114,.1);border:1px solid rgba(165,239,114,.25);padding:6px 10px;border-radius:999px}
+    .machine-visual{height:360px;display:flex;align-items:center;justify-content:center;position:relative}
+    .machine{width:218px;height:315px;border-radius:24px 24px 18px 18px;background:linear-gradient(100deg,#35443a,#1b2820 45%,#101812);border:1px solid #607365;box-shadow:inset 10px 0 18px rgba(255,255,255,.05),16px 20px 35px rgba(0,0,0,.35);position:relative;padding:16px}
+    .machine:before{content:"";position:absolute;inset:9px;border:1px solid rgba(255,255,255,.08);border-radius:17px}
+    .machine-brand{position:absolute;top:24px;left:0;right:0;text-align:center;font-weight:900;letter-spacing:.2em;color:var(--green);font-size:.78rem}
+    .screen{position:absolute;top:60px;left:30px;right:30px;height:77px;border-radius:9px;background:#07100b;border:1px solid #49634d;display:grid;place-items:center;text-align:center;color:var(--green);font-size:.65rem;letter-spacing:.08em}
+    .screen b{display:block;font-size:1.1rem;letter-spacing:0}
+    .slot{position:absolute;top:159px;left:39px;right:39px;height:42px;border-radius:8px;background:#070c09;border:1px solid #56695b;box-shadow:inset 0 4px 10px #000}
+    .slot:after{content:"";position:absolute;left:16px;right:16px;top:18px;height:3px;background:#718878;border-radius:5px}
+    .bins{position:absolute;left:27px;right:27px;bottom:22px;height:91px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+    .bin{border:1px solid rgba(255,255,255,.15);border-radius:7px;background:linear-gradient(#25392b,#142219);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+    .bin i{font-style:normal;font-size:1.1rem;color:var(--green)}
+    .bin small{font-size:.49rem;color:#c7d4ca;text-align:center}
+    .float-tag{position:absolute;background:#1a2820;border:1px solid var(--line);padding:10px 13px;border-radius:12px;box-shadow:var(--shadow);font-size:.72rem;color:#cbd8cf}
+    .float-tag b{display:block;color:var(--green);font-size:.86rem}
+    .tag-one{left:0;top:90px}.tag-two{right:0;bottom:74px}
+    section{padding:76px 0}
+    .section-head{max-width:680px;margin-bottom:34px}
+    .section-head h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.08;letter-spacing:-.05em;margin:13px 0}
+    .section-head p{color:var(--muted);margin:0}
+    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+    .card-icon{width:43px;height:43px;border-radius:13px;background:rgba(165,239,114,.11);color:var(--green);display:grid;place-items:center;font-size:1.25rem;margin-bottom:19px}
+    .card h3{margin:0 0 8px;font-size:1.05rem}
+    .card p{margin:0;color:var(--muted);font-size:.9rem}
+    .process{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+    .step{padding:20px 17px;border-radius:17px;background:var(--panel);border:1px solid var(--line);min-height:180px}
+    .step-num{font-size:.72rem;color:var(--green);font-weight:900;letter-spacing:.12em}
+    .step h3{font-size:.96rem;margin:14px 0 7px}
+    .step p{font-size:.82rem;color:var(--muted);margin:0}
+    .materials{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+    .material{border-radius:20px;padding:24px;background:linear-gradient(145deg,#1a2920,#111a15);border:1px solid var(--line)}
+    .material .emoji{font-size:1.8rem}
+    .material h3{margin:13px 0 5px}
+    .material p{color:var(--muted);font-size:.86rem;margin:0}
+    .architecture{display:grid;grid-template-columns:.8fr 1.2fr;gap:18px;align-items:stretch}
+    .arch-intro{background:var(--green);color:#15210f;border-radius:var(--radius);padding:30px}
+    .arch-intro h2{font-size:2rem;line-height:1.05;letter-spacing:-.05em;margin:0 0 15px}
+    .arch-intro p{color:#34472d;margin:0}
+    .layers{display:grid;gap:9px}
+    .layer{display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);padding:15px 18px;border-radius:15px}
+    .layer-icon{width:38px;height:38px;border-radius:11px;background:var(--panel2);display:grid;place-items:center;color:var(--green)}
+    .layer b{display:block;font-size:.9rem}.layer small{display:block;color:var(--muted);font-size:.78rem}
+    .layer em{font-style:normal;color:var(--green);font-size:.72rem}
+    .dashboard{background:#0d1510;border:1px solid rgba(165,239,114,.19);border-radius:25px;padding:22px;box-shadow:var(--shadow)}
+    .dash-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+    .dash-head b{font-size:.95rem}.dash-head span{font-size:.72rem;color:var(--muted)}
+    .dash-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .metric{background:#152019;border:1px solid var(--line);padding:15px;border-radius:14px}
+    .metric small{display:block;color:var(--muted);font-size:.7rem}
+    .metric strong{display:block;font-size:1.4rem;margin:5px 0}
+    .ok{color:var(--green)}.warn{color:var(--yellow)}
+    .bar{height:6px;background:#2a392f;border-radius:99px;overflow:hidden;margin-top:9px}
+    .bar span{display:block;height:100%;width:var(--w);background:var(--green);border-radius:99px}
+    .dash-bottom{display:grid;grid-template-columns:1.2fr .8fr;gap:10px;margin-top:10px}
+    .dash-panel{background:#152019;border:1px solid var(--line);border-radius:14px;padding:16px}
+    .dash-panel h4{margin:0 0 12px;font-size:.8rem}
+    .status-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:.75rem;color:#c4d1c8}
+    .status-row:last-child{border:0}.status-row span:last-child{color:var(--green)}
+    .notice{font-size:.75rem;color:var(--muted);margin:13px 2px 0}
+    .safety{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .safety .card{display:flex;gap:17px;align-items:flex-start}
+    .safety .card-icon{flex:0 0 43px}
+    .cta{border-radius:28px;padding:42px;background:linear-gradient(110deg,#1b2b20,#111a14);border:1px solid rgba(165,239,114,.22);display:flex;justify-content:space-between;align-items:center;gap:25px}
+    .cta h2{font-size:2.2rem;line-height:1.05;letter-spacing:-.05em;margin:0 0 10px}
+    .cta p{color:var(--muted);margin:0}
+    footer{padding:30px 0 42px;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}
+    .foot{display:flex;justify-content:space-between;gap:20px;align-items:center}
+    .foot strong{color:var(--text)}
+    @media(max-width:900px){.hero{grid-template-columns:1fr;gap:35px;padding-top:65px}.machine-card{max-width:600px;width:100%;margin:auto}.process{grid-template-columns:repeat(2,1fr)}.architecture{grid-template-columns:1fr}.grid3{grid-template-columns:1fr 1fr}}
+    @media(max-width:650px){.wrap{width:min(100% - 28px,var(--max))}.navlinks{display:none;position:absolute;top:77px;left:0;right:0;background:#101813;padding:20px 24px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;z-index:10}.navlinks.open{display:flex}.menu{display:block}.navright .btn{display:none}.hero{padding:55px 0 45px}.hero-note{gap:15px}.machine-visual{transform:scale(.88);margin:-15px 0}.float-tag.tag-one{left:-5px}.float-tag.tag-two{right:-5px}.grid3,.materials,.safety{grid-template-columns:1fr}.process{grid-template-columns:1fr 1fr}.dash-grid{grid-template-columns:1fr 1fr}.dash-bottom{grid-template-columns:1fr}.cta{padding:28px;display:block}.cta .btn{margin-top:20px}.foot{align-items:flex-start;flex-direction:column}}
+    @media(max-width:420px){.process{grid-template-columns:1fr}.hero-note{flex-wrap:wrap}.machine-card{padding:15px}.machine-visual{transform:scale(.78);margin:-35px -25px}.dash-grid{grid-template-columns:1fr 1fr}}
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <nav class="nav" aria-label="Navegação principal">
+      <a class="brand" href="#inicio"><span class="logo">E</span><span>EcoSort<small>RECICLAGEM INTELIGENTE</small></span></a>
+      <div class="navlinks" id="navlinks">
+        <a href="#solucao" data-pt="A solução" data-en="The solution">A solução</a>
+        <a href="#funcionamento" data-pt="Funcionamento" data-en="How it works">Funcionamento</a>
+        <a href="#tecnologia" data-pt="Tecnologia" data-en="Technology">Tecnologia</a>
+        <a href="#monitorizacao" data-pt="Monitorização" data-en="Monitoring">Monitorização</a>
+      </div>
+      <div class="navright">
+        <button class="lang" id="langBtn" type="button" aria-label="Mudar idioma">PT / EN</button>
+        <a class="btn" href="#contacto" data-pt="Conhecer o projeto ↗" data-en="Explore the project ↗">Conhecer o projeto ↗</a>
+        <button class="menu" id="menuBtn" aria-label="Abrir menu">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wrap hero" id="inicio">
+      <div>
+        <div class="eyebrow"><span class="dot"></span><span data-pt="Tecnologia ao serviço da sustentabilidade" data-en="Technology for a more sustainable future">Tecnologia ao serviço da sustentabilidade</span></div>
+        <h1 data-pt="Separar melhor.<br><span>Reciclar com inteligência.</span>" data-en="Sort smarter.<br><span>Recycle intelligently.</span>">Separar melhor.<br><span>Reciclar com inteligência.</span></h1>
+        <p class="lead" data-pt="O EcoSort 2.0 é um conceito de sistema inteligente que identifica resíduos, encaminha-os para o compartimento adequado e permite acompanhar o funcionamento de várias máquinas através de uma plataforma central." data-en="EcoSort 2.0 is an intelligent system concept that identifies waste, directs it to the appropriate compartment and allows multiple machines to be monitored through a central platform.">O EcoSort 2.0 é um conceito de sistema inteligente que identifica resíduos, encaminha-os para o compartimento adequado e permite acompanhar o funcionamento de várias máquinas através de uma plataforma central.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#funcionamento" data-pt="Ver como funciona ↓" data-en="See how it works ↓">Ver como funciona ↓</a>
+          <a class="btn ghost" href="#tecnologia" data-pt="Explorar tecnologia" data-en="Explore technology">Explorar tecnologia</a>
+        </div>
+        <div class="hero-note">
+          <div><strong>3</strong><span data-pt="categorias de reciclagem" data-en="recycling categories">categorias de reciclagem</span></div>
+          <div><strong>1</strong><span data-pt="resíduo por ciclo" data-en="item per cycle">resíduo por ciclo</span></div>
+          <div><strong>24/7*</strong><span data-pt="supervisão central proposta" data-en="proposed central supervision">supervisão central proposta</span></div>
+        </div>
+      </div>
+      <div class="machine-card" aria-label="Ilustração conceptual da máquina EcoSort">
+        <div class="machine-top"><span>ECOSORT / ES001</span><div class="live">● CONCEITO 2.0</div></div>
+        <div class="machine-visual">
+          <div class="float-tag tag-one"><b>IA + sensores</b><span>Identificação híbrida</span></div>
+          <div class="machine">
+            <div class="machine-brand">ECOSORT</div>
+            <div class="screen">SISTEMA INTELIGENTE<b>Pronto a receber</b></div>
+            <div class="slot"></div>
+            <div class="bins">
+              <div class="bin"><i>♻</i><small>PLÁSTICO<br>/ METAL</small></div>
+              <div class="bin"><i>▤</i><small>PAPEL<br>/ CARTÃO</small></div>
+              <div class="bin"><i>◇</i><small>VIDRO</small></div>
+            </div>
+          </div>
+          <div class="float-tag tag-two"><b>Monitorização</b><span>Estado e alertas</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="solucao">
+      <div class="section-head">
+        <div class="eyebrow">01 / A SOLUÇÃO</div>
+        <h2 data-pt="Uma máquina. Três destinos. Mais controlo." data-en="One machine. Three destinations. More control.">Uma máquina. Três destinos. Mais controlo.</h2>
+        <p data-pt="Pensado para espaços interiores, o EcoSort recebe um resíduo de cada vez. Quando não consegue identificar o material com confiança ou o destino não está disponível, devolve o resíduo em vez de o colocar no compartimento errado." data-en="Designed for indoor spaces, EcoSort accepts one item at a time. If it cannot confidently identify the material or the destination is unavailable, it returns the item instead of placing it in the wrong compartment.">Pensado para espaços interiores, o EcoSort recebe um resíduo de cada vez. Quando não consegue identificar o material com confiança ou o destino não está disponível, devolve o resíduo em vez de o colocar no compartimento errado.</p>
+      </div>
+      <div class="materials">
+        <article class="material"><div class="emoji">♻️</div><h3>Plástico / Metal</h3><p>Embalagens de plástico e resíduos metálicos compatíveis com a categoria definida.</p></article>
+        <article class="material"><div class="emoji">📄</div><h3>Papel / Cartão</h3><p>Papel e cartão identificados pelo sistema de análise visual.</p></article>
+        <article class="material"><div class="emoji">◇</div><h3>Vidro</h3><p>Resíduos de vidro aceites pelo sistema, sujeitos à validação da classificação.</p></article>
+      </div>
+    </section>
+
+    <section class="wrap" id="funcionamento">
+      <div class="section-head">
+        <div class="eyebrow">02 / FUNCIONAMENTO</div>
+        <h2 data-pt="Do reconhecimento ao encaminhamento." data-en="From recognition to sorting.">Do reconhecimento ao encaminhamento.</h2>
+        <p data-pt="O processo combina análise visual e sensores para tomar uma decisão local antes de acionar a comporta." data-en="The process combines visual analysis and sensors to make a local decision before activating the diverter.">O processo combina análise visual e sensores para tomar uma decisão local antes de acionar a comporta.</p>
+      </div>
+      <div class="process">
+        <article class="step"><div class="step-num">PASSO 01</div><h3>Deteção</h3><p>O sensor de presença deteta o resíduo na entrada e a porta confirma o fecho.</p></article>
+        <article class="step"><div class="step-num">PASSO 02</div><h3>Identificação</h3><p>A câmara capta a imagem e a IA local analisa o material.</p></article>
+        <article class="step"><div class="step-num">PASSO 03</div><h3>Validação</h3><p>O sensor indutivo complementa a análise. O sistema verifica a confiança e o destino.</p></article>
+        <article class="step"><div class="step-num">PASSO 04</div><h3>Encaminhamento</h3><p>A comporta posiciona-se e os sensores confirmam posição e passagem.</p></article>
+        <article class="step"><div class="step-num">PASSO 05</div><h3>Registo</h3><p>O resultado fica guardado localmente e é sincronizado quando a rede está disponível.</p></article>
+      </div>
+    </section>
+
+    <section class="wrap" id="tecnologia">
+      <div class="section-head">
+        <div class="eyebrow">03 / TECNOLOGIA</div>
+        <h2 data-pt="Inteligência local. Supervisão central." data-en="Local intelligence. Central supervision.">Inteligência local. Supervisão central.</h2>
+        <p data-pt="Cada máquina mantém capacidade de controlo local. A plataforma central agrega informação, automatiza tarefas e permite acompanhar várias unidades." data-en="Each machine retains local control. The central platform aggregates information, automates tasks and monitors multiple units.">Cada máquina mantém capacidade de controlo local. A plataforma central agrega informação, automatiza tarefas e permite acompanhar várias unidades.</p>
+      </div>
+      <div class="architecture">
+        <div class="arch-intro"><h2>Arquitetura distribuída</h2><p>O controlo essencial e a classificação decorrem no Raspberry Pi de cada máquina. O servidor central supervisiona, regista e envia comandos autorizados. Se a ligação falhar, a máquina continua a operar localmente em segurança.</p></div>
+        <div class="layers">
+          <div class="layer"><div class="layer-icon">◉</div><div><b>Máquina e sensores</b><small>Câmara, presença, metal, nível, passagem e fins de curso</small></div><em>CAMADA FÍSICA</em></div>
+          <div class="layer"><div class="layer-icon">⌘</div><div><b>Raspberry Pi + Python + SQLite</b><small>Controlo local, classificação e registo de eventos</small></div><em>CONTROLO</em></div>
+          <div class="layer"><div class="layer-icon">↔</div><div><b>MQTT / Mosquitto</b><small>Telemetria, alertas, estados e comandos</small></div><em>COMUNICAÇÃO</em></div>
+          <div class="layer"><div class="layer-icon">⚙</div><div><b>Node-RED + PostgreSQL</b><small>Automação e armazenamento central</small></div><em>SUPERVISÃO</em></div>
+          <div class="layer"><div class="layer-icon">▦</div><div><b>Dashboard web</b><small>Monitorização, histórico, alertas e controlo autorizado</small></div><em>INTERFACE</em></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="monitorizacao">
+      <div class="section-head">
+        <div class="eyebrow">04 / MONITORIZAÇÃO</div>
+        <h2 data-pt="A operação num só painel." data-en="Operations in one dashboard.">A operação num só painel.</h2>
+        <p data-pt="Exemplo visual de um dashboard proposto para acompanhar o estado da máquina, os compartimentos e os componentes. Os valores apresentados são ilustrativos e não representam leituras reais." data-en="Visual example of a proposed dashboard to monitor machine status, compartments and components. Values are illustrative and are not live readings.">Exemplo visual de um dashboard proposto para acompanhar o estado da máquina, os compartimentos e os componentes. Os valores apresentados são ilustrativos e não representam leituras reais.</p>
+      </div>
+      <div class="dashboard">
+        <div class="dash-head"><div><b>EcoSort Control Center</b><br><span>Máquina ES001 · Localização de demonstração</span></div><span class="live">DEMONSTRAÇÃO</span></div>
+        <div class="dash-grid">
+          <div class="metric"><small>Plástico / Metal</small><strong>68%</strong><span class="ok">● Normal</span><div class="bar"><span style="--w:68%"></span></div></div>
+          <div class="metric"><small>Papel / Cartão</small><strong>42%</strong><span class="ok">● Normal</span><div class="bar"><span style="--w:42%"></span></div></div>
+          <div class="metric"><small>Vidro</small><strong>84%</strong><span class="warn">● Atenção</span><div class="bar"><span style="--w:84%;background:var(--yellow)"></span></div></div>
+        </div>
+        <div class="dash-bottom">
+          <div class="dash-panel"><h4>ESTADO DOS COMPONENTES</h4>
+            <div class="status-row"><span>Raspberry Pi</span><span>● Online</span></div>
+            <div class="status-row"><span>Câmara</span><span>● Disponível</span></div>
+            <div class="status-row"><span>Sensor de presença</span><span>● Normal</span></div>
+            <div class="status-row"><span>Sensor indutivo</span><span>● Normal</span></div>
+            <div class="status-row"><span>Servo / comporta</span><span>● Em repouso</span></div>
+            <div class="status-row"><span>Comunicação MQTT</span><span>● Ligada</span></div>
+          </div>
+          <div class="dash-panel"><h4>CONTROLO</h4>
+            <div class="status-row"><span>Estado da máquina</span><span>Ativa</span></div>
+            <div class="status-row"><span>Último heartbeat</span><span>Há 8 s</span></div>
+            <div class="status-row"><span>Alertas ativos</span><span class="warn">1 aviso</span></div>
+            <p style="font-size:.72rem;color:var(--muted);margin:12px 0 0">Os controlos reais exigem autenticação, validação local e confirmação de execução.</p>
+          </div>
+        </div>
+        <p class="notice">* Interface conceptual. Não está ligada a sensores, Raspberry Pi, MQTT ou Node-RED nesta demonstração.</p>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">05 / SEGURANÇA E CONTINUIDADE</div>
+        <h2 data-pt="A segurança não depende da ligação." data-en="Safety does not depend on connectivity.">A segurança não depende da ligação.</h2>
+        <p data-pt="A máquina foi concebida para manter um comportamento seguro mesmo perante falhas de comunicação ou energia." data-en="The machine is designed to remain safe even in the event of communication or power failures.">A máquina foi concebida para manter um comportamento seguro mesmo perante falhas de comunicação ou energia.</p>
+      </div>
+      <div class="safety">
+        <article class="card"><div class="card-icon">⏻</div><div><h3>Paragem de emergência física</h3><p>Um circuito independente interrompe os movimentos perigosos. Não depende do Raspberry Pi, MQTT ou dashboard e exige rearme manual.</p></div></article>
+        <article class="card"><div class="card-icon">↻</div><div><h3>Autonomia local</h3><p>Se o servidor ou a rede falhar, a máquina continua a operar localmente e guarda eventos para sincronização posterior.</p></div></article>
+        <article class="card"><div class="card-icon">⌁</div><div><h3>Destino indisponível</h3><p>Se um compartimento estiver cheio, apenas essa categoria fica bloqueada. O resíduo é devolvido em segurança.</p></div></article>
+        <article class="card"><div class="card-icon">✓</div><div><h3>Retoma controlada</h3><p>Após falha elétrica ou avaria crítica, a máquina verifica os sensores e não retoma automaticamente.</p></div></article>
+      </div>
+    </section>
+
+    <section class="wrap" id="contacto">
+      <div class="cta">
+        <div><h2>EcoSort 2.0</h2><p>Uma proposta tecnológica para tornar a separação de resíduos mais inteligente, monitorizável e segura.</p></div>
+        <a class="btn" href="#inicio">Voltar ao início ↑</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot"><div><strong>EcoSort 2.0</strong><br>Projeto conceptual de reciclagem inteligente.</div><div>© 2026 EcoSort · Demonstração académica</div></div>
+  </footer>
+
+  <script>
+    const menuBtn=document.getElementById('menuBtn');
+    const nav=document.getElementById('navlinks');
+    menuBtn.addEventListener('click',()=>nav.classList.toggle('open'));
+    nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+    let english=false;
+    document.getElementById('langBtn').addEventListener('click',()=>{
+      english=!english;
+      document.documentElement.lang=english?'en':'pt-PT';
+      document.querySelectorAll('[data-pt][data-en]').forEach(el=>{
+        el.innerHTML=english?el.dataset.en:el.dataset.pt;
+      });
+      document.getElementById('langBtn').textContent=english?'EN / PT':'PT / EN';
+    });
+  </script>
+</body>
+</html>
